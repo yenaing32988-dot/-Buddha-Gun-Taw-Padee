@@ -67,38 +67,23 @@ body.night .mala-summary{background:#432d30;color:#f4dbaa;border-color:#977249}b
 .sila-text{line-height:2.15;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;padding:17px 0;font-size:19px;min-height:160px}.sila-text.large{font-size:24px}.sila-text.small{font-size:16px}
 body.sila-reader .header,body.sila-reader .sheet,body.sila-reader .reference,body.sila-reader .footer,body.sila-reader .kan-nav,body.sila-reader #kan-section{display:none}
 body.sila-reader .wrap{margin:0 auto;padding:8px 12px max(20px,env(safe-area-inset-bottom))}body.sila-reader #sila-section{margin:0;padding:13px}
-</style></head><body>
-<header class="header"><div class="brand"><span class="lotus" aria-hidden="true">☸</span> ဗုဒ္ဓါနုဿတိ</div><h1>ဘုရားဂုဏ်တော် ပုတီးစက်</h1><p>ဂုဏ်တော်ကိုးပါး ပုတီးစိတ်နည်း</p><div class="top-tools"><button id="sila-quick" aria-controls="sila-section">သီလခံယူခြင်း</button><button id="theme">ညအရောင်</button><button id="focus">မျက်နှာပြင်အပြည့်</button></div></header>
-<main class="wrap"><section class="sheet">
-<button id="focus-exit" class="focus-exit">ပုံမှန်မြင်ကွင်းသို့ ပြန်သွားရန်</button>
-<div class="controls"><p class="label">ပုတီးစိတ်နည်း ရွေးပါ</p>
-<div class="seg" aria-label="ပုတီးစိတ်နည်း"><button data-mode="down" class="active">အဖြည်စိတ်နည်း</button><button data-mode="up">အပွားစိတ်နည်း</button><button data-mode="both">အဖြည်ပြီး အပွား ဆက်တိုက်</button></div>
-<div class="mala-controls">
-<div><p class="label">ပုတီးတစ်ပတ်၏ အလုံးရေ</p><div class="mala-choice" aria-label="ပုတီးအလုံးရေ"><button data-bead-size="9">၉ လုံး</button><button data-bead-size="108">၁၀၈ လုံး</button></div></div>
-<div><p class="label">စိတ်လိုသော ပုတီးပတ်ရေ</p><div class="mala-stepper"><button id="round-minus" aria-label="တစ်ပတ်လျှော့ရန်">−</button><input type="number" id="custom" min="1" max="1000" step="1" value="1" inputmode="numeric" aria-label="ပုတီးပတ်ရေ"><button id="round-plus" aria-label="တစ်ပတ်တိုးရန်">+</button></div></div>
-<div class="mala-summary"><span>စုစုပေါင်း စိတ်ရမည့်အလုံးရေ</span><strong id="target-label">၉ လုံး</strong><small id="mala-formula">၉ လုံး × ၁ ပတ်</small></div>
-</div>
-<div class="sound-row"><button id="sound" aria-pressed="true">🔔 အသံ ဖွင့်</button><button id="sample">ခေါင်းလောင်းသံ စမ်းရန်</button></div>
-<div class="sound-row"><button id="read">ဂုဏ်တော်ရွတ်ဖတ်သံ</button><button id="stop-read">အသံ ရပ်ရန်</button></div>
-<p class="status-text" id="voice-status" role="status">ဖုန်းတွင် မြန်မာစာဖတ်အသံ ထောက်ပံ့မှုရှိမှ အသံထွက်မည်။</p>
-</div>
-<section class="meditation"><div class="stats"><span id="round"></span><span id="remaining"></span></div><div class="phase" id="phase"></div><div class="ring" id="ring" role="button" tabindex="0" aria-label="ပုတီးတစ်လုံး စိတ်ပြီးပြီ"><div class="center"><div class="count" id="count">၀</div><small id="total">၉ လုံးမှ</small></div></div><div class="progress" id="progress" role="progressbar" aria-label="ပုတီးစိတ်ပြီး အလုံးရေ" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span></span></div><div class="timer"><span id="elapsed">ကြာချိန် ၀၀:၀၀:၀၀</span><button id="pause">ခေတ္တနား</button></div></section>
-<section class="chant" aria-live="polite"><div class="step" id="step"></div><h2 id="chant"></h2><p class="hint" id="hint"></p></section>
-<div class="actions"><button class="primary" id="next">ပုတီးတစ်လုံး စိတ်ပြီးပြီ</button><div class="secondary"><button id="undo">တစ်လုံး ပြန်ဆုတ်</button><button id="reset">အစမှ ပြန်စ</button></div></div>
-</section>
 
-<button class="kan-nav" id="sila-open" aria-expanded="false" aria-controls="sila-section">သရဏဂုံနှင့် ငါးပါးသီလ ခံယူဆောက်တည်ခြင်း</button>
-<section class="kan-section" id="sila-section" hidden>
-<div class="kan-buttons"><button class="small-btn" id="sila-close">ပုတီးစက်သို့ ပြန်သွားရန်</button><button class="small-btn" id="sila-reader">စာသားသီးသန့် ဖတ်ရန်</button></div>
-<h2 class="kan-title">သီလခံယူဆောက်တည်ခြင်း</h2>
-<div class="sila-nav" aria-label="ရွတ်ဆိုမည့် အပိုင်း">
-<button data-sila="0">သီလတောင်းခြင်း</button><button data-sila="1">နမောတဿ</button><button data-sila="2">သရဏဂုံ</button><button data-sila="3">ငါးပါးသီလ</button></div>
-<div class="kan-buttons"><button class="small-btn" id="sila-small">စာလုံးသေး</button><button class="small-btn" id="sila-normal">ပုံမှန်</button><button class="small-btn" id="sila-large">စာလုံးကြီး</button><button class="small-btn" id="sila-all">အစအဆုံးဖတ်ရန်</button></div>
-<div id="sila-progress" class="sila-progress"></div><h3 id="sila-title" class="sila-title"></h3><div class="sila-text" id="sila-text" aria-live="polite"></div>
-<div class="secondary"><button id="sila-prev">ရှေ့အပိုင်း</button><button id="sila-next">နောက်အပိုင်း</button></div>
-</section>
-<button class="kan-nav" id="kan-open" aria-expanded="false" aria-controls="kan-section">ကံချေကန်တော့ခြင်း · သံဗုဒ္ဓေသည်းခြေဂါထာတော်</button>
-<section class="kan-section" id="kan-section" hidden>
+[hidden]{display:none!important}
+.room-nav{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 15px;background:var(--cream);padding:12px;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #39201a10}
+.room-nav button{display:block;width:100%;min-height:56px;font:inherit;font-size:16px;font-weight:700;text-align:left;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:11px;padding:12px 15px;position:relative}
+.room-nav button.active{background:var(--wine);color:#fff4d4;border-color:#b99055;box-shadow:0 3px 9px #452a1a20}
+.room-nav button.active:after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border-radius:50%;background:#e5bf79;transform:translateY(-50%)}
+.room-nav button:active{filter:brightness(.95)}
+body.kan-reader .room-nav,body.sila-reader .room-nav,body.focus-view .room-nav{display:none}
+#kan-section,#sila-section{margin-top:0}
+@media(min-width:580px){.room-nav{grid-template-columns:1fr 1.5fr 1fr;gap:7px}.room-nav button{text-align:center;padding:12px 6px;font-size:14px}.room-nav button.active:after{display:none}}
+</style></head><body>
+<header class="header"><div class="brand"><span class="lotus" aria-hidden="true">☸</span> ဗုဒ္ဓါနုဿတိ</div><h1>ဘုရားဂုဏ်တော် ပုတီးစက်</h1><p>ဂုဏ်တော်ကိုးပါး ပုတီးစိတ်နည်း</p><div class="top-tools"><button id="theme">ညအရောင်</button><button id="focus" hidden>မျက်နှာပြင်အပြည့်</button></div></header>
+<main class="wrap"><nav class="room-nav" aria-label="ခန်းများ">
+<button id="kan-open" data-room="kan" class="active" aria-pressed="true" aria-controls="kan-section">ကံချေကန်တော့</button>
+<button id="sila-open" data-room="sila" aria-pressed="false" aria-controls="sila-section">သရဏဂုံ နဲ့ ငါးပါးသီလ</button>
+<button id="padee-open" data-room="padee" aria-pressed="false" aria-controls="padee-room">ပုတီးစိတ်ခန်း</button></nav>
+<section class="kan-section" id="kan-section">
 <div class="kan-buttons"><button class="small-btn" id="kan-close">ပုတီးစက်သို့ ပြန်သွားရန်</button><button class="small-btn" id="kan-reader">စာသားသီးသန့် ဖတ်ရန်</button></div>
 <h2 class="kan-title">ကံချေကန်တော့ခြင်း</h2><h3 class="kan-subtitle">သံဗုဒ္ဓေသည်းခြေဂါထာတော်</h3>
 <div class="kan-fields">
@@ -155,6 +140,32 @@ body.sila-reader .wrap{margin:0 auto;padding:8px 12px max(20px,env(safe-area-ins
 ရှိခဲ့ပါမူ အပြစ်ဟူ၍ မြူမျှမယူ ခွင့်လွှတ်ပါ၏ အရှင်မြတ် အပေါင်းတို့ဘုရား...။</div>
 <div class="kan-buttons"><button class="small-btn" id="kan-top">စာအစသို့ ပြန်သွားရန်</button><button class="small-btn" id="kan-back">ပုတီးစက်သို့ ပြန်သွားရန်</button></div>
 </section>
+<section class="kan-section" id="sila-section" hidden>
+<div class="kan-buttons"><button class="small-btn" id="sila-close">ပုတီးစက်သို့ ပြန်သွားရန်</button><button class="small-btn" id="sila-reader">စာသားသီးသန့် ဖတ်ရန်</button></div>
+<h2 class="kan-title">သီလခံယူဆောက်တည်ခြင်း</h2>
+<div class="sila-nav" aria-label="ရွတ်ဆိုမည့် အပိုင်း">
+<button data-sila="0">သီလတောင်းခြင်း</button><button data-sila="1">နမောတဿ</button><button data-sila="2">သရဏဂုံ</button><button data-sila="3">ငါးပါးသီလ</button></div>
+<div class="kan-buttons"><button class="small-btn" id="sila-small">စာလုံးသေး</button><button class="small-btn" id="sila-normal">ပုံမှန်</button><button class="small-btn" id="sila-large">စာလုံးကြီး</button><button class="small-btn" id="sila-all">အစအဆုံးဖတ်ရန်</button></div>
+<div id="sila-progress" class="sila-progress"></div><h3 id="sila-title" class="sila-title"></h3><div class="sila-text" id="sila-text" aria-live="polite"></div>
+<div class="secondary"><button id="sila-prev">ရှေ့အပိုင်း</button><button id="sila-next">နောက်အပိုင်း</button></div>
+</section>
+<section id="padee-room" hidden><section class="sheet">
+<button id="focus-exit" class="focus-exit">ပုံမှန်မြင်ကွင်းသို့ ပြန်သွားရန်</button>
+<div class="controls"><p class="label">ပုတီးစိတ်နည်း ရွေးပါ</p>
+<div class="seg" aria-label="ပုတီးစိတ်နည်း"><button data-mode="down" class="active">အဖြည်စိတ်နည်း</button><button data-mode="up">အပွားစိတ်နည်း</button><button data-mode="both">အဖြည်ပြီး အပွား ဆက်တိုက်</button></div>
+<div class="mala-controls">
+<div><p class="label">ပုတီးတစ်ပတ်၏ အလုံးရေ</p><div class="mala-choice" aria-label="ပုတီးအလုံးရေ"><button data-bead-size="9">၉ လုံး</button><button data-bead-size="108">၁၀၈ လုံး</button></div></div>
+<div><p class="label">စိတ်လိုသော ပုတီးပတ်ရေ</p><div class="mala-stepper"><button id="round-minus" aria-label="တစ်ပတ်လျှော့ရန်">−</button><input type="number" id="custom" min="1" max="1000" step="1" value="1" inputmode="numeric" aria-label="ပုတီးပတ်ရေ"><button id="round-plus" aria-label="တစ်ပတ်တိုးရန်">+</button></div></div>
+<div class="mala-summary"><span>စုစုပေါင်း စိတ်ရမည့်အလုံးရေ</span><strong id="target-label">၉ လုံး</strong><small id="mala-formula">၉ လုံး × ၁ ပတ်</small></div>
+</div>
+<div class="sound-row"><button id="sound" aria-pressed="true">🔔 အသံ ဖွင့်</button><button id="sample">ခေါင်းလောင်းသံ စမ်းရန်</button></div>
+<div class="sound-row"><button id="read">ဂုဏ်တော်ရွတ်ဖတ်သံ</button><button id="stop-read">အသံ ရပ်ရန်</button></div>
+<p class="status-text" id="voice-status" role="status">ဖုန်းတွင် မြန်မာစာဖတ်အသံ ထောက်ပံ့မှုရှိမှ အသံထွက်မည်။</p>
+</div>
+<section class="meditation"><div class="stats"><span id="round"></span><span id="remaining"></span></div><div class="phase" id="phase"></div><div class="ring" id="ring" role="button" tabindex="0" aria-label="ပုတီးတစ်လုံး စိတ်ပြီးပြီ"><div class="center"><div class="count" id="count">၀</div><small id="total">၉ လုံးမှ</small></div></div><div class="progress" id="progress" role="progressbar" aria-label="ပုတီးစိတ်ပြီး အလုံးရေ" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span></span></div><div class="timer"><span id="elapsed">ကြာချိန် ၀၀:၀၀:၀၀</span><button id="pause">ခေတ္တနား</button></div></section>
+<section class="chant" aria-live="polite"><div class="step" id="step"></div><h2 id="chant"></h2><p class="hint" id="hint"></p></section>
+<div class="actions"><button class="primary" id="next">ပုတီးတစ်လုံး စိတ်ပြီးပြီ</button><div class="secondary"><button id="undo">တစ်လုံး ပြန်ဆုတ်</button><button id="reset">အစမှ ပြန်စ</button></div></div>
+</section>
 <details class="reference"><summary>အသံနှင့် ဖန်သားပြင် သတ်မှတ်ချက်များ</summary><div class="settings">
 <div class="settingrow"><label for="bell-type">ခေါင်းလောင်းသံ</label><select id="bell-type"><option value="classic">ပုံမှန်</option><option value="soft">ငြိမ့်ညောင်း</option><option value="bright">ကြည်လင်</option></select></div>
 <div class="settingrow"><label for="volume">အသံအတိုးအကျယ်</label><input id="volume" type="range" min="0" max="100" value="65"><span id="volume-label">၆၅%</span></div>
@@ -178,7 +189,8 @@ body.sila-reader .wrap{margin:0 auto;padding:8px 12px max(20px,env(safe-area-ins
 <p><strong>ဆက်တိုက်စိတ်နည်း</strong> — သတ်မှတ်ထားသော အလုံးရေအတိုင်း အဖြည်နည်းကို ပြည့်အောင် စိတ်ပြီးမှ အပွားနည်းကို အစမှ စိတ်ပါ။ ဥပမာ ၉ လုံးရွေးပါက စုစုပေါင်း ၁၈ လုံး ဖြစ်ပါမည်။</p><p>ပုတီးတစ်လုံးလျှင် ဂုဏ်တော်အမှတ်စဉ်တစ်ခု ရွတ်ဆိုပါ။ ဂုဏ်တော်အစဉ် ၉ လုံးသည် တစ်ကျော့ဖြစ်ပါသည်။ ၉ လုံးပုတီး တစ်ပတ်တွင် တစ်ကျော့၊ ၁၀၈ လုံးပုတီး တစ်ပတ်တွင် ၁၂ ကျော့ ပါဝင်ပါသည်။ ပုတီးပတ်ရေကို သီးသန့်ရွေးပါ။</p>
 <p>အဖြည်၊ အပွား အစဉ်များသည် ပေးထားသော မူရင်းစာမျက်နှာ ၂၀–၂၂ ကို အခြေခံထားပါသည်။ ဆက်တိုက်စိတ်နည်းမှာ အက်ပ်တွင် အသုံးပြုရလွယ်ကူရန် ပေါင်းစပ်ထားခြင်းဖြစ်ပါသည်။</p></details>
 <details class="reference"><summary>အမျှဝေ၊ ဆုတောင်း</summary><p>ဤကုသိုလ်ကောင်းမှုအဖို့ကို မိဘဘိုးဘွား ဆရာသမားနှင့် သတ္တဝါအားလုံးတို့အား အမျှပေးဝေပါ၏။ အမျှရ၍ သာဓုခေါ်ဆိုနိုင်ကြပါစေ။</p><p>သတ္တဝါအားလုံး ဘေးရန်ကင်း၍ ကိုယ်စိတ်နှစ်ပါး ချမ်းသာကြပါစေ။ ဉာဏ်ပညာနှင့် သတိတရား တိုးပွားကြပါစေ။</p><p class="notice">ရိုးရှင်းစွာ အသုံးပြုနိုင်ရန် ရေးသားထားသော ဆုတောင်းစာနမူနာ ဖြစ်ပါသည်။</p></details>
-<p class="footer">ဘုရားဂုဏ်တော် ပုတီးစက် V2.3</p></main>
+</section>
+<p class="footer">ဘုရားဂုဏ်တော် ပုတီးစက် V2.5</p></main>
 <div class="modal" id="modal" hidden><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">အစမှ ပြန်စမည်လား</h2><p id="dialog-text">ယခု စိတ်ဆဲအလုံးရေ ပြန်စပါမည်။ မှတ်တမ်းတွင် ပြီးခဲ့သောအလုံးရေများ ကျန်ရှိပါမည်။</p><div class="secondary"><button id="cancel">မလုပ်တော့ပါ</button><button id="confirm">အတည်ပြုမည်</button></div></div></div>
 <script>
 'use strict';
@@ -223,7 +235,7 @@ el('round-minus').onclick=()=>setMala(state.beadSize,state.malaRounds-1);
 el('round-plus').onclick=()=>setMala(state.beadSize,state.malaRounds+1);
 el('custom').addEventListener('change',()=>setMala(state.beadSize,Number(el('custom').value)));
 el('custom').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el('custom').blur()}});
-el('cancel').onclick=()=>{close();syncSettings()};el('confirm').onclick=()=>{let fn=pending;close();fn?.();syncSettings();render();persist()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!el('modal').hidden)close();else setFocus(false)}});
+el('cancel').onclick=()=>{close();syncSettings()};el('confirm').onclick=()=>{let fn=pending;close();fn?.();syncSettings();render();persist()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!el('modal').hidden)close();else if(document.body.classList.contains('kan-reader')||document.body.classList.contains('sila-reader'))showRoom(activeRoom);else setFocus(false)}});
 el('sound').onclick=()=>{state.sound=!state.sound;syncSettings();persist();if(state.sound)bell()};
 el('sample').onclick=()=>bell(true);el('read').onclick=readVoice;el('stop-read').onclick=stopVoice;
 for(const [id,field,prop,convert] of [['bell-type','bellType','value',String],['volume','volume','value',Number],['rate','rate','value',Number],['auto-voice','autoVoice','checked',Boolean],['vibrate','vibrate','checked',Boolean],['size','size','value',String]]){el(id).addEventListener(id==='volume'?'input':'change',()=>{state[field]=convert(el(id)[prop]);if(field==='autoVoice'&&!state.autoVoice)stopVoice();syncSettings();persist()})}
@@ -247,9 +259,9 @@ function kanFill(original,father,mother,person,offering){
 }
 const kanInputs=['kan-father','kan-mother','kan-person','kan-offering'];
 function updateKan(){el('kan-text').textContent=kanFill(kanOriginal,...kanInputs.map(id=>el(id).value.trim()))}
-function kanOpen(){el('kan-section').hidden=false;el('kan-open').setAttribute('aria-expanded','true');el('kan-section').scrollIntoView({block:'start',behavior:'smooth'});}
-function kanClose(){document.body.classList.remove('kan-reader');el('kan-reader').textContent='စာသားသီးသန့် ဖတ်ရန်';el('kan-section').hidden=true;el('kan-open').setAttribute('aria-expanded','false');el('kan-open').scrollIntoView({block:'center'});el('kan-open').focus();}
-el('kan-open').onclick=()=>el('kan-section').hidden?kanOpen():kanClose();
+function kanOpen(){showRoom('kan')}
+function kanClose(){showRoom('padee')}
+el('kan-open').onclick=kanOpen;
 el('kan-close').onclick=kanClose;el('kan-back').onclick=kanClose;
 el('kan-apply').onclick=()=>{updateKan();el('kan-text').scrollIntoView({block:'start',behavior:'smooth'})};
 el('kan-clear').onclick=()=>{kanInputs.forEach(id=>el(id).value='');updateKan()};
@@ -267,9 +279,9 @@ function silaRender(){
  el('sila-prev').disabled=silaAll||silaIndex===0;el('sila-next').disabled=silaAll||silaIndex===3;
  el('sila-all').textContent=silaAll?'တစ်ပိုင်းစီ ဖတ်ရန်':'အစအဆုံးဖတ်ရန်';
 }
-function silaOpen(){el('sila-section').hidden=false;el('sila-open').setAttribute('aria-expanded','true');silaRender();el('sila-section').scrollIntoView({block:'start',behavior:'smooth'})}
-function silaClose(){document.body.classList.remove('sila-reader');el('sila-reader').textContent='စာသားသီးသန့် ဖတ်ရန်';el('sila-section').hidden=true;el('sila-open').setAttribute('aria-expanded','false');el('sila-open').scrollIntoView({block:'center'})}
-el('sila-open').onclick=()=>el('sila-section').hidden?silaOpen():silaClose();el('sila-quick').onclick=silaOpen;el('sila-close').onclick=silaClose;
+function silaOpen(){showRoom('sila')}
+function silaClose(){showRoom('padee')}
+el('sila-open').onclick=silaOpen;el('sila-close').onclick=silaClose;
 el('sila-reader').onclick=()=>{const on=document.body.classList.toggle('sila-reader');el('sila-reader').textContent=on?'ပုံမှန်စာမျက်နှာ':'စာသားသီးသန့် ဖတ်ရန်';el('sila-section').scrollIntoView({block:'start'})};
 document.querySelectorAll('[data-sila]').forEach(b=>b.onclick=()=>{silaAll=false;silaIndex=+b.dataset.sila;silaRender()});
 el('sila-prev').onclick=()=>{if(silaIndex>0&&!silaAll){silaIndex--;silaRender();el('sila-title').scrollIntoView({block:'start',behavior:'smooth'})}};
@@ -277,4 +289,17 @@ el('sila-next').onclick=()=>{if(silaIndex<3&&!silaAll){silaIndex++;silaRender();
 el('sila-all').onclick=()=>{silaAll=!silaAll;silaRender()};
 for(const [id,cls] of [['sila-small','small'],['sila-normal',''],['sila-large','large']])el(id).onclick=()=>{el('sila-text').classList.remove('small','large');if(cls)el('sila-text').classList.add(cls)};
 silaRender();
+let activeRoom='kan';
+function showRoom(room,scroll=true){
+ if(!['kan','sila','padee'].includes(room))return;
+ if(activeRoom==='padee'&&room!=='padee'){stopTimer();stopVoice();persist();showTimer()}
+ activeRoom=room;
+ document.body.classList.remove('kan-reader','sila-reader','focus-view');
+ el('kan-reader').textContent='စာသားသီးသန့် ဖတ်ရန်';el('sila-reader').textContent='စာသားသီးသန့် ဖတ်ရန်';
+ el('kan-section').hidden=room!=='kan';el('sila-section').hidden=room!=='sila';el('padee-room').hidden=room!=='padee';el('focus').hidden=room!=='padee';
+ for(const key of ['kan','sila','padee']){const tab=el(key+'-open'),selected=key===room;tab.classList.toggle('active',selected);tab.setAttribute('aria-pressed',String(selected))}
+ if(scroll)window.scrollTo(0,0)
+}
+el('padee-open').onclick=()=>showRoom('padee');
+showRoom('kan',false);
 </script></body></html>
