@@ -77,6 +77,13 @@ body.sila-reader .wrap{margin:0 auto;padding:8px 12px max(20px,env(safe-area-ins
 body.kan-reader .room-nav,body.sila-reader .room-nav,body.focus-view .room-nav{display:none}
 #kan-section,#sila-section{margin-top:0}
 @media(min-width:580px){.room-nav{grid-template-columns:1fr 1.5fr 1fr;gap:7px}.room-nav button{text-align:center;padding:12px 6px;font-size:14px}.room-nav button.active:after{display:none}}
+
+.gatha-card{margin:0 0 13px;border:1px solid #bd9562;border-radius:14px;background:var(--cream);padding:13px 16px}
+.gatha-card summary{font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.9}
+.gatha-verse{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;font-size:20px;text-align:center;line-height:2.2;padding:15px 0}
+.gatha-verse.large{font-size:25px}.gatha-verse.small{font-size:17px}
+.gatha-explanation{font-size:15px;line-height:2;color:var(--ink);border-top:1px solid var(--line);padding-top:12px}
+body.focus-view .gatha-card{display:none}
 </style></head><body>
 <header class="header"><div class="brand"><span class="lotus" aria-hidden="true">☸</span> ဗုဒ္ဓါနုဿတိ</div><h1>ဘုရားဂုဏ်တော် ပုတီးစက်</h1><p>ဂုဏ်တော်ကိုးပါး ပုတီးစိတ်နည်း</p><div class="top-tools"><button id="theme">ညအရောင်</button><button id="focus" hidden>မျက်နှာပြင်အပြည့်</button></div></header>
 <main class="wrap"><nav class="room-nav" aria-label="ခန်းများ">
@@ -149,7 +156,13 @@ body.kan-reader .room-nav,body.sila-reader .room-nav,body.focus-view .room-nav{d
 <div id="sila-progress" class="sila-progress"></div><h3 id="sila-title" class="sila-title"></h3><div class="sila-text" id="sila-text" aria-live="polite"></div>
 <div class="secondary"><button id="sila-prev">ရှေ့အပိုင်း</button><button id="sila-next">နောက်အပိုင်း</button></div>
 </section>
-<section id="padee-room" hidden><section class="sheet">
+<section id="padee-room" hidden><details class="gatha-card" id="gatha-card"><summary>ဂုဏ်တော်စက်ဝန်းဂါထာတော်</summary>
+<div class="kan-buttons"><button class="small-btn" id="gatha-small">စာလုံးသေး</button><button class="small-btn" id="gatha-normal">ပုံမှန်</button><button class="small-btn" id="gatha-large">စာလုံးကြီး</button></div>
+<div id="gatha-verse" class="gatha-verse">အရဟံ ၊ သမ္မာသမ္ဗုဒ္ဓေါ ၊ ဝိဇ္ဇာစရဏ သမ္ပန္နော ၊
+သုဂတော ၊ လောကဝိဒူ ၊ အနုတ္တရော ပုရိသ ဒမ္မသာရထိ ၊
+သတ္ထာဒေဝ မနုဿာနံ ၊ ဗုဒ္ဓေါ ၊ ဘဂဝါ ၊
+အရဟံ ၊ န ဘယံ ၊ သုခံ ၊ ကုစ္ဆိတံ။</div>
+<div class="gatha-explanation"><p>အရဟံအစ ဘဂဝါအဆုံး ဂုဏ်တော်ကိုးပါး အစဉ်အလိုက် သွားပြီး နောက်တွင် အရဟံ၊ န ဘယံ၊ သုခံ၊ ကုစ္ဆိတံ ဟု အဆုံးသတ်သော ဂါထာဖြစ်သည်။</p><p>မူရင်းစာမူတွင် ဤဂါထာတော်ကို ဗေဒင်ပညာ၌ ဖော်ပြသော ဘူမိ၊ ဂြိုဟ်ဆိုး၊ နက္ခတ်ဆိုး စသော ကံညံ့မှုများ ပပျောက်စေပြီး ဘုန်းကံတိုးတက်မြင့်မား၍ လိုသမျှ၊ ကြံသမျှ ပြည့်စုံစေတတ်သည်ဟု ရေးသားထားပါသည်။</p><p class="notice">အကျိုးပေးဖော်ပြချက်မှာ မူရင်းစာမူတွင် ပါရှိသော ယုံကြည်မှုအရ ဖော်ပြချက်ဖြစ်ပါသည်။ ပုတီးအလုံးရေ သတ်မှတ်ခြင်း မပါရှိသောကြောင့် ဂါထာတော်ကို သီးသန့် ဖတ်ရှုနိုင်ရန် ထည့်သွင်းထားပါသည်။</p></div></details><section class="sheet">
 <button id="focus-exit" class="focus-exit">ပုံမှန်မြင်ကွင်းသို့ ပြန်သွားရန်</button>
 <div class="controls"><p class="label">ပုတီးစိတ်နည်း ရွေးပါ</p>
 <div class="seg" aria-label="ပုတီးစိတ်နည်း"><button data-mode="down" class="active">အဖြည်စိတ်နည်း</button><button data-mode="up">အပွားစိတ်နည်း</button><button data-mode="both">အဖြည်ပြီး အပွား ဆက်တိုက်</button></div>
@@ -190,7 +203,7 @@ body.kan-reader .room-nav,body.sila-reader .room-nav,body.focus-view .room-nav{d
 <p>အဖြည်၊ အပွား အစဉ်များသည် ပေးထားသော မူရင်းစာမျက်နှာ ၂၀–၂၂ ကို အခြေခံထားပါသည်။ ဆက်တိုက်စိတ်နည်းမှာ အက်ပ်တွင် အသုံးပြုရလွယ်ကူရန် ပေါင်းစပ်ထားခြင်းဖြစ်ပါသည်။</p></details>
 <details class="reference"><summary>အမျှဝေ၊ ဆုတောင်း</summary><p>ဤကုသိုလ်ကောင်းမှုအဖို့ကို မိဘဘိုးဘွား ဆရာသမားနှင့် သတ္တဝါအားလုံးတို့အား အမျှပေးဝေပါ၏။ အမျှရ၍ သာဓုခေါ်ဆိုနိုင်ကြပါစေ။</p><p>သတ္တဝါအားလုံး ဘေးရန်ကင်း၍ ကိုယ်စိတ်နှစ်ပါး ချမ်းသာကြပါစေ။ ဉာဏ်ပညာနှင့် သတိတရား တိုးပွားကြပါစေ။</p><p class="notice">ရိုးရှင်းစွာ အသုံးပြုနိုင်ရန် ရေးသားထားသော ဆုတောင်းစာနမူနာ ဖြစ်ပါသည်။</p></details>
 </section>
-<p class="footer">ဘုရားဂုဏ်တော် ပုတီးစက် V2.5</p></main>
+<p class="footer">ဘုရားဂုဏ်တော် ပုတီးစက် V2.6</p></main>
 <div class="modal" id="modal" hidden><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">အစမှ ပြန်စမည်လား</h2><p id="dialog-text">ယခု စိတ်ဆဲအလုံးရေ ပြန်စပါမည်။ မှတ်တမ်းတွင် ပြီးခဲ့သောအလုံးရေများ ကျန်ရှိပါမည်။</p><div class="secondary"><button id="cancel">မလုပ်တော့ပါ</button><button id="confirm">အတည်ပြုမည်</button></div></div></div>
 <script>
 'use strict';
@@ -302,4 +315,5 @@ function showRoom(room,scroll=true){
 }
 el('padee-open').onclick=()=>showRoom('padee');
 showRoom('kan',false);
+for(const [id,cls] of [['gatha-small','small'],['gatha-normal',''],['gatha-large','large']])el(id).onclick=()=>{el('gatha-verse').classList.remove('small','large');if(cls)el('gatha-verse').classList.add(cls)};
 </script></body></html>
